@@ -1,0 +1,7 @@
+{
+  "name": "Copy of Polivu ECO - Eco-Friendly Cleaning Solutions",
+  "description": "A comprehensive e-commerce platform for eco-friendly cleaning, repellent, and agricultural products. Features product categorization, shopping cart, AI cleaning assistant, and order tracking.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
