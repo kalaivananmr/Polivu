@@ -16,24 +16,57 @@ export interface Product {
   image: string;
   amazonUrl: string;
   features: string[];
+  stock: number;
 }
 
 export interface CartItem extends Product {
   quantity: number;
 }
 
-export interface Review {
+// --- B2B / Vendor Types ---
+
+export interface Vendor {
   id: string;
-  productId: string;
-  user: string;
-  rating: number;
-  comment: string;
-  date: string;
+  name: string;
+  city: string;
+  area: string;
+  mobile: string; // Added field
+  contact?: string; // Additional contact info (email/alt)
+  balance: number;
+  createdAt: string;
 }
 
-export interface OrderStatus {
+export interface VendorOrderItem {
+  productId: string;
+  productName: string;
+  quantity: number;
+  mrp: number;
+  rate: number;
+  gstPercent: number;
+}
+
+export interface VendorOrder {
   id: string;
-  status: 'Processing' | 'Shipped' | 'Delivered' | 'In Transit';
-  estimatedDelivery: string;
-  lastUpdated: string;
+  vendorId: string;
+  date: string;
+  items: VendorOrderItem[];
+  subTotal: number;
+  gstTotal: number;
+  grandTotal: number;
+  followUpDate?: string;
+}
+
+export interface VendorPayment {
+  id: string;
+  vendorId: string;
+  date: string;
+  amount: number;
+  method: 'Cheque' | 'Cash' | 'Transfer';
+  reference: string; // Cheque number etc
+  followUpDate?: string;
+}
+
+export interface Location {
+  city: string;
+  areas: string[];
 }
